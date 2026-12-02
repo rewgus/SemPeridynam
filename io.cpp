@@ -19,7 +19,7 @@ double compute_particle_damage(size_t i, const Particles& p) {
 }
 
 //fce na vypis vysledku - vtk soubory
-void write_vtk_file(const std::string& filename, const Particles& p) {
+void write_vtk_file(const std::string& filename, const Particles& p, double dl_, double t0) {
 
     //tvorba slozky pro ulozeni vtk
     std::filesystem::create_directories("paraview");
@@ -44,9 +44,10 @@ void write_vtk_file(const std::string& filename, const Particles& p) {
 
     //export poloh jednotlivych bodu
     file << "POINTS " << num_particles << " float\n";
-    for (size_t i = 0; i < num_particles; ++i) {
-        file << p.positions[i][0] << " " << p.positions[i][1] << " 0.0\n";
-    }
+        for (size_t i = 0; i < num_particles; ++i) {
+            file << p.positions[i][0] * dl_ << ' '
+                << p.positions[i][1] * dl_ << " 0.0\n";
+        }
     //tvorba bunek pro paraview
         //ulozeni indexu kazde bunky
         file << "CELLS " << num_particles << " " << (2 * num_particles) << "\n";
@@ -60,9 +61,12 @@ void write_vtk_file(const std::string& filename, const Particles& p) {
         }
     //ulozeni floatu rychlosti
     file << "POINT_DATA " << num_particles << "\n";
+    const double v0 = dl_ / t0;
+
     file << "VECTORS velocity float\n";
     for (size_t i = 0; i < num_particles; ++i) {
-        file << p.velocities[i][0] << " " << p.velocities[i][1] << " 0.0\n";
+        file << p.velocities[i][0] * v0 << ' '
+            << p.velocities[i][1] * v0 << " 0.0\n";
     }
 
     //ulozeni skalarni veliciny poskozeni castice phi
