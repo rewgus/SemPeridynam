@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/peridynamika.dir/link.d CMakeFiles/peridynamika.dir/main.cpp.o CMakeFiles/peridynamika.dir/solver.cpp.o CMakeFiles/peridynamika.dir/io.cpp.o -o peridynamika
