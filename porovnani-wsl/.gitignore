@@ -1,0 +1,4 @@
+/runtime/
+/vysledky/
+__pycache__/
+*.py[cod]
