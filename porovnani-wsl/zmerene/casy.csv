@@ -1,0 +1,6 @@
+environment,solver,steps,median_s,min_s,max_s,ratio_to_sem
+WSL2,SemPeridynam,50000,38.498,38.495,40.330,1.00
+WSL2,LAMMPS,50000,14.818,14.775,14.979,0.38
+WSL2,PeriPy,50000,67.130,66.762,67.619,1.74
+WSL2,Peridynamics.jl,50000,38.977,38.937,39.046,1.01
+WSL2,Peridigm,50000,96.836,96.628,97.360,2.52

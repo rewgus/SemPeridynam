@@ -1,0 +1,20 @@
+units si
+dimension 3
+boundary f f f
+atom_style peri
+atom_modify map array sort 0 0
+read_data plate-peri.data
+change_box all x final -0.5 0.6 y final -0.5 0.6 z final -0.005 0.005 units box
+region left_hold block INF 0.004001 INF INF INF INF units box
+region right_move block 0.095999 INF INF INF INF INF units box
+group left region left_hold
+group right region right_move
+group free subtract all left right
+timestep 1e-7
+fix integrator free nve
+fix loader right move linear 2.0 0.0 0.0 units box
+fix pmb all external pf/callback 1 1
+comm_modify cutoff 0.003
+neigh_modify once yes
+thermo 10000
+thermo_style custom step time atoms
