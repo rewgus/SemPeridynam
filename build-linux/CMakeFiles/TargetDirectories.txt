@@ -1,0 +1,3 @@
+/home/rewgus/SemPeridynam/build-linux/CMakeFiles/peridynamika.dir
+/home/rewgus/SemPeridynam/build-linux/CMakeFiles/edit_cache.dir
+/home/rewgus/SemPeridynam/build-linux/CMakeFiles/rebuild_cache.dir
